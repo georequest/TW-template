@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <base target="_top">
+    <style>
+        body { font-family: sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .tab {
+            padding: 8px 12px;
+            cursor: pointer;
+            background-color: #eee;
+            border: 1px solid #ccc;
+            border-bottom: none;
+            border-radius: 4px 4px 0 0;
+            display: inline-block;
+        }
+        .tab.active { background-color: #fff; border-bottom: 1px solid white; }
+        .container { border: 1px solid #ccc; padding: 10px; border-radius: 0 4px 4px 4px; }
+        button {
+            padding: 8px 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="tab active" onclick="openTab(event, 'slidesToHtml')">Slides to HTML</div>
+        <div class="tab" onclick="openTab(event, 'htmlToSlide')">HTML to Slide</div>
+    </div>
+
+    <div id="slidesToHtml" class="container tab-content active">
+        <h3>Generate HTML from Slides</h3>
+        <button onclick="generateCode()">Generate Website</button>
+        <textarea id="html-output" rows="15" readonly placeholder="Your generated HTML will appear here..."></textarea>
+    </div>
+
+    <div id="htmlToSlide" class="container tab-content">
+        <h3>Generate a Slide from HTML</h3>
+        <textarea id="html-input" rows="15" placeholder="Paste your HTML code here..."></textarea>
+        <button onclick="generateSlide()">Generate Slide</button>
+        <p id="status-message" style="margin-top: 10px;"></p>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tab");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        // --- Slides to HTML Logic ---
+        function generateCode() {
+            document.getElementById('html-output').value = 'Generating...';
+            google.script.run
+                .withSuccessHandler(function(html) {
+                    document.getElementById('html-output').value = html;
+                })
+                .generateHtmlFromSlides();
+        }
+
+        // --- HTML to Slide Logic ---
+        function generateSlide() {
+            var htmlContent = document.getElementById('html-input').value;
+            var statusP = document.getElementById('status-message');
+            statusP.textContent = 'Generating slide...';
+            google.script.run
+                .withSuccessHandler(function(response) {
+                    statusP.textContent = response;
+                })
+                .withFailureHandler(function(error) {
+                    statusP.textContent = 'Error: ' + error.message;
+                })
+                .generateSlideFromHtml(htmlContent);
+        }
+    </script>
+</body>
+</html>
