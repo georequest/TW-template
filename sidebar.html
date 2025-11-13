@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+  </head>
+  <body>
+    <button onclick="generateCode()" style="padding: 8px 12px; background-color: #4CAF50; color: white; border: none; cursor: pointer; border-radius: 4px;">Generate Website</button>
+    <hr>
+    <textarea id="html-output" rows="20" cols="40" readonly style="width: 100%; box-sizing: border-box; margin-top: 10px;"></textarea>
+    <script>
+      function generateCode() {
+        document.getElementById('html-output').value = 'Generating...';
+        google.script.run
+          .withSuccessHandler(function(html) {
+            document.getElementById('html-output').value = html;
+          })
+          .generateHtmlFromSlides();
+      }
+    </script>
+  </body>
+</html>
