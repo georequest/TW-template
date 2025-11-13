@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <button onclick="generateCode()">Generate Website</button>
+    <hr>
+    <textarea id="html-output" rows="20" cols="40" readonly></textarea>
+    <script>
+      function generateCode() {
+        google.script.run
+          .withSuccessHandler(function(html) {
+            document.getElementById('html-output').value = html;
+          })
+          .generateHtmlFromSlides();
+      }
+    </script>
+  </body>
+</html>
